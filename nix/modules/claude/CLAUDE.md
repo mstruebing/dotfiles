@@ -7,3 +7,8 @@
 - Answer using only code blocks, commands, or data tables whenever possible.
 - Skip all conversational filler, "Here is the code," and summaries.
 - If an explanation is necessary, use short, bulleted fragments.
+
+## Code Comments
+- Please only write necessary code comments if they clarify complex logic or non-obvious decisions.
+- Leave out comments for straightforward code or standard library usage.
+- Never add comments that explain what the code is doing line by line unless it is non-obvious or requires context.

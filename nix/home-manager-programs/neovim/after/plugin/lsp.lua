@@ -62,4 +62,9 @@ lsp_zero.format_on_save({
     async = false,
     timeout_ms = 10000,
   },
+  servers = {
+    ['gopls'] = {'go'},
+    ['rust_analyzer'] = {'rust'},
+    ['ts_ls'] = {'typescript', 'typescriptreact', 'javascript', 'javascriptreact'},
+  },
 })

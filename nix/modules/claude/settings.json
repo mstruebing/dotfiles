@@ -21,10 +21,11 @@
       }
     }
   },
+  "outputStyle": "concise",
   "tui": "fullscreen",
   "theme": "dark",
   "editorMode": "normal",
   "preferredNotifChannel": "auto",
   "autoCompactEnabled": true,
-  "outputStyle": "concise"
+  "agentPushNotifEnabled": true
 }
