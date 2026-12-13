@@ -3,6 +3,8 @@ rebuild-darwin: format
 	sudo SIGNING_KEY="72B77F06DE96FEE0" darwin-rebuild --impure switch --flake ~/.config/nix/darwin
 	# make yabai
 	make fix-permissions
+	# skhd doesn't reload /etc/skhdrc when the symlink target changes
+	launchctl kickstart -k gui/$$(id -u)/org.nixos.skhd
 
 # First installation
 build-darwin:

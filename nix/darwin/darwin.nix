@@ -69,7 +69,42 @@
       _FXShowPosixPathInTitle = true;
     };
     SoftwareUpdate.AutomaticallyInstallMacOSUpdates = true;
+
+    # Mission Control "Switch to Desktop 1-9" = ctrl+alt+cmd+N (skhd fallback when yabai SA is unavailable)
+    CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys =
+      let
+        keyCodes = [
+          18
+          19
+          20
+          21
+          23
+          22
+          26
+          28
+          25
+        ];
+        mkHotKey = i: {
+          name = toString (118 + i);
+          value = {
+            enabled = true;
+            value = {
+              parameters = [
+                (49 + i)
+                (builtins.elemAt keyCodes i)
+                1835008
+              ];
+              type = "standard";
+            };
+          };
+        };
+      in
+      builtins.listToAttrs (map mkHotKey (builtins.genList (x: x) 9));
   };
+
+  system.activationScripts.postActivation.text = ''
+    sudo -u maex /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
 
   # vscode
   nixpkgs.config.allowUnfree = true;

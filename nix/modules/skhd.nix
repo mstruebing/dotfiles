@@ -15,15 +15,15 @@
 
 
       # fast focus desktop
-      cmd - 1 : yabai -m space --focus  1 || skhd -k "ctrl + alt + cmd - 1"
-      cmd - 2 : yabai -m space --focus  2 || skhd -k "ctrl + alt + cmd - 2"
-      cmd - 3 : yabai -m space --focus  3 || skhd -k "ctrl + alt + cmd - 3"
-      cmd - 4 : yabai -m space --focus  4 || skhd -k "ctrl + alt + cmd - 4"
-      cmd - 5 : yabai -m space --focus  5 || skhd -k "ctrl + alt + cmd - 5"
-      cmd - 6 : yabai -m space --focus  6 || skhd -k "ctrl + alt + cmd - 6"
-      cmd - 7 : yabai -m space --focus  7 || skhd -k "ctrl + alt + cmd - 7"
-      cmd - 8 : yabai -m space --focus  8 || skhd -k "ctrl + alt + cmd - 8"
-      cmd - 9 : yabai -m space --focus  9 || skhd -k "ctrl + alt + cmd - 9"
+      cmd - 1 : yabai -m space --focus 1 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 1 ] || skhd -k "ctrl + alt + cmd - 1"
+      cmd - 2 : yabai -m space --focus 2 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 2 ] || skhd -k "ctrl + alt + cmd - 2"
+      cmd - 3 : yabai -m space --focus 3 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 3 ] || skhd -k "ctrl + alt + cmd - 3"
+      cmd - 4 : yabai -m space --focus 4 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 4 ] || skhd -k "ctrl + alt + cmd - 4"
+      cmd - 5 : yabai -m space --focus 5 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 5 ] || skhd -k "ctrl + alt + cmd - 5"
+      cmd - 6 : yabai -m space --focus 6 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 6 ] || skhd -k "ctrl + alt + cmd - 6"
+      cmd - 7 : yabai -m space --focus 7 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 7 ] || skhd -k "ctrl + alt + cmd - 7"
+      cmd - 8 : yabai -m space --focus 8 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 8 ] || skhd -k "ctrl + alt + cmd - 8"
+      cmd - 9 : yabai -m space --focus 9 2>/dev/null; [ "$(yabai -m query --spaces --space | jq .index)" = 9 ] || skhd -k "ctrl + alt + cmd - 9"
       # cmd - 0 : yabai -m space --focus 10 || skhd -k "ctrl + alt + cmd - 0"
 
 
