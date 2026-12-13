@@ -1,5 +1,3 @@
-# /home/debian/.config/tmuxinator/weechat.yml
-
 name: k8s
 root: ~/projects/own/flux-cluster/
 

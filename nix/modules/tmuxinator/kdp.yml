@@ -1,5 +1,3 @@
-# /home/debian/.config/tmuxinator/weechat.yml
-
 name: KDP
 root: ~/projects/work/developer-platform-mgmt
 

@@ -80,8 +80,6 @@
 
       # For tmux-yank plugin to use OSC 52
       set -g @yank_selection_mouse 'clipboard'
-      set -g @override_copy_command 'true'  # Let tmux-yank use OSC 52
-      set -s extended-keys on 
-      set -as terminal-features'';
+      set -g @override_copy_command 'true'  # Let tmux-yank use OSC 52'';
   };
 }
