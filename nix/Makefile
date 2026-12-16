@@ -5,6 +5,7 @@ rebuild-darwin: format
 	make fix-permissions
 	# skhd doesn't reload /etc/skhdrc when the symlink target changes
 	launchctl kickstart -k gui/$$(id -u)/org.nixos.skhd
+	make claude-plugins
 
 # First installation
 build-darwin:
@@ -12,6 +13,7 @@ build-darwin:
 
 rebuild-linux: format
 	SYSTEM="Linux" SIGNING_KEY="5DFF6D1F2B08D962" home-manager --impure switch --flake ~/.config/nix/linux
+	make claude-plugins
 
 update-darwin: update-channels
 	nix-channel --update
@@ -22,6 +24,17 @@ update-linux: update-channels
 
 update-channels:
 	nix-channel --update
+
+CLAUDE_MARKETPLACE := $(CURDIR)/modules/claude/marketplace
+
+# ~/bin/claude refuses to run without CLAUDE_CONFIG_DIR; plugin state lives in
+# ~/.claude/plugins and is symlinked into every profile, so install there once.
+claude-plugins: export CLAUDE_CONFIG_DIR ?= $(HOME)/.claude
+claude-plugins:
+	claude plugin marketplace update dotfiles 2>/dev/null || claude plugin marketplace add $(CLAUDE_MARKETPLACE)
+	for p in $$(jq -r '.plugins[].name' $(CLAUDE_MARKETPLACE)/.claude-plugin/marketplace.json); do \
+		claude plugin install $$p@dotfiles --scope user; \
+	done
 
 format:
 	find . -name '*.nix' | xargs nixfmt

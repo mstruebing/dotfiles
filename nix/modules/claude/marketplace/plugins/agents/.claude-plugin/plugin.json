@@ -1,0 +1,5 @@
+{
+  "name": "agents",
+  "version": "1.0.0",
+  "description": "Generic delegation agents: researcher, implementer, implementer-fast"
+}

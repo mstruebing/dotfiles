@@ -13,6 +13,11 @@
       "name": "codebase-memory",
       "source": "./plugins/codebase-memory",
       "description": "codebase-memory-mcp knowledge graph: MCP server, skill, graph agents and context hooks"
+    },
+    {
+      "name": "agents",
+      "source": "./plugins/agents",
+      "description": "Generic delegation agents: researcher, implementer, implementer-fast"
     }
   ]
 }

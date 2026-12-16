@@ -1,7 +1,13 @@
-## OpenSpec Workflow Rules
-1. When running `/opsx:explore` or `/opsx:propose`, if the context requires intense technical research or third-party log analysis, proactively delegate the scoping to a `@general` subagent and pull only the summary back.
-2. CRITICAL FOR APPLY: When executing `/opsx:apply` or fulfilling items in `tasks.md`, the primary agent MUST NOT write code directly in this session. Instead, sequentially delegate each major milestone or individual checklist item to a `@general` subagent. 
-3. The subagent must handle the file manipulation, compilation, and testing, and only return the structural success status to the parent session.
+## Delegation
+- Research needing web, docs, cluster or log inspection → `agents:researcher`. Pull back only the summary.
+- Implementing a defined task or milestone → `agents:implementer`; purely mechanical, fully specified edits → `agents:implementer-fast`.
+- Delegate per milestone, not per checklist item. Review the result in the main session before moving on.
+- Do not delegate design decisions or ambiguous requirements; resolve them here first.
+
+## OpenSpec (skills: openspec-*)
+- `openspec-explore`, `openspec-propose`: the main session holds the discussion with the user and writes artifacts; it does not read code broadly itself. Delegate to `agents:researcher` any investigation touching more than ~3 files, any web/docs lookup, log analysis, or cluster inspection. Ask it a specific question and use its summary.
+- `openspec-apply-change`: do not write code in the main session; one `agents:implementer` call per milestone in `tasks.md`, which ticks off completed items. Review each result before the next.
+- `openspec-archive-change`, `openspec-sync-specs`: run inline, never delegate to a background agent.
 
 ## Interaction Style
 - Answer using only code blocks, commands, or data tables whenever possible.

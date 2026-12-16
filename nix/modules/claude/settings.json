@@ -11,7 +11,8 @@
     "frontend-design@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "mcp-servers@dotfiles": true,
-    "codebase-memory@dotfiles": true
+    "codebase-memory@dotfiles": true,
+    "agents@dotfiles": true
   },
   "extraKnownMarketplaces": {
     "dotfiles": {
@@ -27,5 +28,15 @@
   "editorMode": "normal",
   "preferredNotifChannel": "auto",
   "autoCompactEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(kubectl apply:*)",
+      "Bash(kubectl patch:*)",
+      "Bash(kubectl edit:*)",
+      "Bash(helm install:*)",
+      "Bash(helm upgrade:*)"
+    ]
+  }
 }
