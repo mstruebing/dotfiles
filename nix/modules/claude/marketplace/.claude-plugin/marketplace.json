@@ -7,7 +7,7 @@
     {
       "name": "mcp-servers",
       "source": "./plugins/mcp-servers",
-      "description": "Shared MCP servers: context7, kubernetes, playwright, gopls"
+      "description": "Shared MCP servers: context7, kubernetes, playwright"
     },
     {
       "name": "codebase-memory",
