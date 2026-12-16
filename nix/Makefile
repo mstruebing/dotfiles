@@ -6,6 +6,7 @@ rebuild-darwin: format
 	# skhd doesn't reload /etc/skhdrc when the symlink target changes
 	launchctl kickstart -k gui/$$(id -u)/org.nixos.skhd
 	make claude-plugins
+	make openspec-skills
 
 # First installation
 build-darwin:
@@ -14,6 +15,7 @@ build-darwin:
 rebuild-linux: format
 	SYSTEM="Linux" SIGNING_KEY="5DFF6D1F2B08D962" home-manager --impure switch --flake ~/.config/nix/linux
 	make claude-plugins
+	make openspec-skills
 
 update-darwin: update-channels
 	nix-channel --update
@@ -35,6 +37,11 @@ claude-plugins:
 	for p in $$(jq -r '.plugins[].name' $(CLAUDE_MARKETPLACE)/.claude-plugin/marketplace.json); do \
 		claude plugin install $$p@dotfiles --scope user; \
 	done
+
+# Global init still scaffolds openspec/ in the target path, so keep that out of the repo.
+openspec-skills:
+	mkdir -p $(HOME)/.cache/openspec-global
+	openspec init --tools claude --scope global --no-animation $(HOME)/.cache/openspec-global >/dev/null
 
 format:
 	find . -name '*.nix' | xargs nixfmt
