@@ -2,7 +2,7 @@
 {
 
   # Only on darwin
-  programs.obsidian = pkgs.lib.mkIf pkgs.stdenv.isDarwin {
+  programs.obsidian = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
     package = null;
 

@@ -2,7 +2,7 @@
 {
 
   # Only on darwin
-  programs.brave = pkgs.lib.mkIf pkgs.stdenv.isDarwin {
+  programs.brave = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
     package = pkgs.brave;
     extensions = [

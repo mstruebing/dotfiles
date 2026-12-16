@@ -10,7 +10,7 @@ with pkgs;
   nmap
   lsof
   nettools
-  silver-searcher
+  silver-searcher-ng
   tig
   fzf
   htop

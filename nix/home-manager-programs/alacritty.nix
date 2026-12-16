@@ -2,12 +2,12 @@
 {
 
   # Only on darwin
-  programs.alacritty = pkgs.lib.mkIf pkgs.stdenv.isDarwin {
+  programs.alacritty = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
   };
 
   # Only on darwin
-  xdg.configFile = pkgs.lib.mkIf pkgs.stdenv.isDarwin {
+  xdg.configFile = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     "alacritty/alacritty.toml".text = ''
       [terminal]
       osc52 = "CopyPaste" # Enable clipboard access via OSC 52

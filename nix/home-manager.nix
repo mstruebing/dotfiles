@@ -81,8 +81,8 @@ in
     enableScDaemon = false;
 
     pinentry = {
-      package = if pkgs.stdenv.isLinux then pkgs.pinentry-curses else pkgs.pinentry_mac;
-      program = if pkgs.stdenv.isLinux then "pinentry-curses" else "pinentry-mac";
+      package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.pinentry-curses else pkgs.pinentry_mac;
+      program = if pkgs.stdenv.hostPlatform.isLinux then "pinentry-curses" else "pinentry-mac";
     };
   };
 
